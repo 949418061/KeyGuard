@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.20)
+project(KeyGuard LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(KeyGuard WIN32
+    src/main.cpp
+)
+
+target_compile_definitions(KeyGuard PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN)
+target_compile_options(KeyGuard PRIVATE /utf-8)
+
+target_link_libraries(KeyGuard PRIVATE user32 shell32)
